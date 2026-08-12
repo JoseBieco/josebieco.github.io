@@ -5,12 +5,16 @@ import { Box, Container, Typography, Chip, Stack } from '@mui/material';
 import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 import { motion } from 'framer-motion';
-import { profileData } from '@/lib/data';
+import { translations } from '@/lib/data';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { firaCode } from '@/lib/theme';
 
 export default function HeroSection() {
   const [isFlipped, setIsFlipped] = useState(false);
-  const specializations = profileData.specialization.split(' • ');
+  const { language } = useLanguage();
+  
+  const heroData = translations[language].hero;
+  const specializations = heroData.specialization.split(' • ');
 
   return (
     <Box
@@ -73,8 +77,8 @@ export default function HeroSection() {
               }}
             >
               <Image
-                src={profileData.profileImage}
-                alt={`Foto de perfil de ${profileData.name}`}
+                src={heroData.profileImage}
+                alt={`Foto de perfil de ${heroData.name}`}
                 fill
                 style={{ objectFit: 'cover' }}
                 priority
@@ -111,7 +115,7 @@ export default function HeroSection() {
               component="p"
               sx={{ color: 'primary.main', mb: 1 }}
             >
-              Bem-vindo ao meu portfólio
+              {heroData.welcome}
             </Typography>
 
             <Typography
@@ -124,7 +128,7 @@ export default function HeroSection() {
                 color: 'text.primary',
               }}
             >
-              {profileData.name}
+              {heroData.name}
             </Typography>
 
             <Typography
@@ -139,12 +143,13 @@ export default function HeroSection() {
               }}
             >
               <TypeAnimation
+                key={language} // força a re-renderização quando o idioma mudar
                 sequence={[
-                  'Pesquisador',
+                  heroData.roles[0],
                   2000,
-                  'Desenvolvedor de Software',
+                  heroData.roles[1],
                   2000,
-                  'Especialista em Otimização',
+                  heroData.roles[2],
                   2000,
                 ]}
                 wrapper="span"
@@ -187,7 +192,7 @@ export default function HeroSection() {
                 mx: { xs: 'auto', md: 0 },
               }}
             >
-              {profileData.bio}
+              {heroData.bio}
             </Typography>
           </Box>
         </Box>

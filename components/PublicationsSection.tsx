@@ -13,10 +13,14 @@ import {
 } from "@mui/material";
 import ArticleIcon from "@mui/icons-material/Article";
 import { motion } from "framer-motion";
-import { publicationsData } from "@/lib/data";
+import { translations } from "@/lib/data";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { firaCode } from "@/lib/theme";
 
 export default function PublicationsSection() {
+  const { language } = useLanguage();
+  const publicationsData = translations[language].publications;
+
   return (
     <Box
       component="section"
@@ -45,7 +49,7 @@ export default function PublicationsSection() {
             fontSize: { xs: "2rem", md: "2.5rem" },
           }}
         >
-          Pesquisa & Publicações
+          {publicationsData.title}
         </Typography>
 
         <Typography
@@ -58,12 +62,11 @@ export default function PublicationsSection() {
             mx: "auto",
           }}
         >
-          Artigos acadêmicos e contribuições científicas nas áreas de
-          otimização, machine learning e problemas inversos.
+          {publicationsData.subtitle}
         </Typography>
 
         <Grid container spacing={4}>
-          {publicationsData.map((pub) => (
+          {publicationsData.entries.map((pub) => (
             <Grid key={pub.id} size={{ xs: 12, md: 6 }}>
               <Card
                 component="article"
@@ -165,9 +168,9 @@ export default function PublicationsSection() {
                     color="primary"
                     startIcon={<ArticleIcon />}
                     fullWidth
-                    aria-label={`Ler artigo completo: ${pub.title}`}
+                    aria-label={`${publicationsData.readBtn}: ${pub.title}`}
                   >
-                    Ler Artigo
+                    {publicationsData.readBtn}
                   </Button>
                 </CardActions>
               </Card>

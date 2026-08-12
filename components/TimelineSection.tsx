@@ -12,7 +12,8 @@ import {
 } from "@mui/material";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { timelineData, TimelineEntry } from "@/lib/data";
+import { translations, TimelineEntry } from "@/lib/data";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { firaCode } from "@/lib/theme";
 
 interface TimelineItemProps {
@@ -135,13 +136,15 @@ function TimelineItem({ entry, isLast }: TimelineItemProps) {
 
 export default function TimelineSection() {
   const [tabValue, setTabValue] = useState(0);
+  const { language } = useLanguage();
 
   const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
   };
 
-  const academicEntries = timelineData.filter((e) => e.type === "academic");
-  const professionalEntries = timelineData.filter(
+  const timelineData = translations[language].timeline;
+  const academicEntries = timelineData.entries.filter((e) => e.type === "academic");
+  const professionalEntries = timelineData.entries.filter(
     (e) => e.type === "professional",
   );
 
@@ -176,7 +179,7 @@ export default function TimelineSection() {
             fontSize: { xs: "2rem", md: "2.5rem" },
           }}
         >
-          Trajetória
+          {timelineData.title}
         </Typography>
 
         <Typography
@@ -189,8 +192,7 @@ export default function TimelineSection() {
             mx: "auto",
           }}
         >
-          Minha jornada acadêmica e profissional em pesquisa e desenvolvimento
-          de software.
+          {timelineData.subtitle}
         </Typography>
 
         <Box sx={{ display: "flex", justifyContent: "center", mb: 6 }}>
@@ -207,12 +209,12 @@ export default function TimelineSection() {
             }}
           >
             <Tab
-              label="Acadêmico"
+              label={timelineData.academic}
               id="tab-academic"
               aria-controls="tabpanel-academic"
             />
             <Tab
-              label="Profissional"
+              label={timelineData.professional}
               id="tab-professional"
               aria-controls="tabpanel-professional"
             />
