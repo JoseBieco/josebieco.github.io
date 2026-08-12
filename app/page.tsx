@@ -6,6 +6,7 @@ import TimelineSection from "@/components/TimelineSection";
 import PublicationsSection from "@/components/PublicationsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <ProjectsSection />
       </Box>
       <Footer />
+      <BackToTop />
     </>
   );
 }

@@ -12,6 +12,7 @@ import {
   Grid,
 } from "@mui/material";
 import ArticleIcon from "@mui/icons-material/Article";
+import { motion } from "framer-motion";
 import { publicationsData } from "@/lib/data";
 import { firaCode } from "@/lib/theme";
 
@@ -26,7 +27,14 @@ export default function PublicationsSection() {
         bgcolor: "background.paper",
       }}
     >
-      <Container maxWidth="lg">
+      <Container
+        maxWidth="lg"
+        component={motion.div}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
         <Typography
           id="publications-heading"
           variant="h2"

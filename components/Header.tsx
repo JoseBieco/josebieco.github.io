@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   AppBar,
   Toolbar,
@@ -26,6 +26,7 @@ import { navItems } from "@/lib/data";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { toggleColorMode, mode } = useColorMode();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -41,6 +42,38 @@ export default function Header() {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = navItems.map((item) => item.href.substring(1));
+      let current = "";
+      
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // Verifica se a seção está visível na tela (com margem de segurança)
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= 100) {
+            current = section;
+          }
+        }
+      }
+      
+      // Quando estiver no topo absoluto da página, foca no primeiro item se aplicável
+      if (window.scrollY < 100) {
+        current = sections[0];
+      }
+      
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // chamada inicial
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const drawer = (
     <Box
@@ -71,7 +104,11 @@ export default function Header() {
                   <Typography
                     variant="button"
                     component="span"
-                    sx={{ fontSize: "1rem" }}
+                    sx={{ 
+                      fontSize: "1rem",
+                      color: activeSection === item.href.substring(1) ? "primary.main" : "text.primary",
+                      fontWeight: activeSection === item.href.substring(1) ? 700 : 400,
+                    }}
                   >
                     {item.label}
                   </Typography>
@@ -119,7 +156,12 @@ export default function Header() {
                   key={item.id}
                   onClick={() => handleNavClick(item.href)}
                   sx={{
-                    color: "text.primary",
+                    color: activeSection === item.href.substring(1) ? "primary.main" : "text.primary",
+                    fontWeight: activeSection === item.href.substring(1) ? 600 : 400,
+                    borderBottom: activeSection === item.href.substring(1) ? "2px solid" : "2px solid transparent",
+                    borderColor: "primary.main",
+                    borderRadius: 0,
+                    px: 2,
                     "&:hover": {
                       bgcolor: "action.hover",
                     },

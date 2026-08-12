@@ -1,11 +1,15 @@
 'use client';
 
+import { useState } from 'react';
 import { Box, Container, Typography, Chip, Stack } from '@mui/material';
 import Image from 'next/image';
+import { TypeAnimation } from 'react-type-animation';
+import { motion } from 'framer-motion';
 import { profileData } from '@/lib/data';
 import { firaCode } from '@/lib/theme';
 
 export default function HeroSection() {
+  const [isFlipped, setIsFlipped] = useState(false);
   const specializations = profileData.specialization.split(' • ');
 
   return (
@@ -14,14 +18,20 @@ export default function HeroSection() {
       id="about"
       aria-labelledby="about-heading"
       sx={{
-        py: { xs: 8, md: 12 },
-        minHeight: { md: '80vh' },
+        pt: { xs: 8, md: 12 },
+        pb: { xs: 4, md: 6 },
+        minHeight: { md: '60vh' },
         display: 'flex',
         alignItems: 'center',
       }}
     >
       <Container maxWidth="lg">
         <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', md: 'row' },
@@ -30,26 +40,69 @@ export default function HeroSection() {
           }}
         >
           <Box
+            component={motion.div}
+            whileHover={{ scale: 1.05 }}
+            onClick={() => setIsFlipped(!isFlipped)}
+            animate={{ rotateY: isFlipped ? 180 : 0 }}
+            transition={{ type: "spring", stiffness: 60, damping: 20 }}
             sx={{
               position: 'relative',
               width: { xs: 200, md: 280 },
               height: { xs: 200, md: 280 },
               flexShrink: 0,
               borderRadius: '50%',
-              overflow: 'hidden',
               border: 4,
               borderColor: 'primary.main',
               boxShadow: (theme) =>
-                `0 0 40px ${theme.palette.primary.main}30`,
+                `0 0 40px ${theme.palette.primary.main}80`, // Glow intensificado
+              cursor: 'pointer',
+              transformStyle: 'preserve-3d',
             }}
           >
-            <Image
-              src={profileData.profileImage}
-              alt={`Foto de perfil de ${profileData.name}`}
-              fill
-              style={{ objectFit: 'cover' }}
-              priority
-            />
+            {/* Frente - Foto de perfil */}
+            <Box
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                backfaceVisibility: 'hidden',
+                borderRadius: '50%',
+                overflow: 'hidden',
+              }}
+            >
+              <Image
+                src={profileData.profileImage}
+                alt={`Foto de perfil de ${profileData.name}`}
+                fill
+                style={{ objectFit: 'cover' }}
+                priority
+              />
+            </Box>
+
+            {/* Verso - Logo Completa */}
+            <Box
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                backfaceVisibility: 'hidden',
+                borderRadius: '50%',
+                overflow: 'hidden',
+                transform: 'rotateY(180deg)',
+                bgcolor: '#0a0d14',
+              }}
+            >
+              <Image
+                src="/images/logo.jpg"
+                alt="Logo Completa José Bieco"
+                fill
+                style={{ objectFit: 'contain' }}
+              />
+            </Box>
           </Box>
 
           <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
@@ -76,15 +129,28 @@ export default function HeroSection() {
 
             <Typography
               variant="h2"
-              component="p"
+              component="div"
               sx={{
                 fontSize: { xs: '1.25rem', md: '1.5rem' },
                 color: 'text.secondary',
                 mb: 3,
                 fontWeight: 400,
+                minHeight: '2em', // Previne pulos no layout enquanto digita
               }}
             >
-              {profileData.headline}
+              <TypeAnimation
+                sequence={[
+                  'Pesquisador',
+                  2000,
+                  'Desenvolvedor de Software',
+                  2000,
+                  'Especialista em Otimização',
+                  2000,
+                ]}
+                wrapper="span"
+                speed={50}
+                repeat={Infinity}
+              />
             </Typography>
 
             <Stack

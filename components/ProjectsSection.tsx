@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
   Box,
   Container,
@@ -15,10 +16,39 @@ import {
 } from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LaunchIcon from "@mui/icons-material/Launch";
+import { motion } from "framer-motion";
 import { projectsData } from "@/lib/data";
 import { firaCode } from "@/lib/theme";
 
 export default function ProjectsSection() {
+  const sliderRef = useRef<HTMLElement>(null);
+  const [isDown, setIsDown] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!sliderRef.current) return;
+    setIsDown(true);
+    setStartX(e.pageX - sliderRef.current.offsetLeft);
+    setScrollLeft(sliderRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => {
+    setIsDown(false);
+  };
+
+  const handleMouseUp = () => {
+    setIsDown(false);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDown || !sliderRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - sliderRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // Multiplicador de velocidade
+    sliderRef.current.scrollLeft = scrollLeft - walk;
+  };
+
   return (
     <Box
       component="section"
@@ -29,7 +59,14 @@ export default function ProjectsSection() {
         bgcolor: "background.default",
       }}
     >
-      <Container maxWidth="lg">
+      <Container
+        maxWidth="lg"
+        component={motion.div}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
         <Typography
           id="projects-heading"
           variant="h2"
@@ -57,9 +94,43 @@ export default function ProjectsSection() {
           práticas em otimização e machine learning.
         </Typography>
 
-        <Grid container spacing={4}>
+        <Box
+          ref={sliderRef}
+          onMouseDown={handleMouseDown}
+          onMouseLeave={handleMouseLeave}
+          onMouseUp={handleMouseUp}
+          onMouseMove={handleMouseMove}
+          sx={{
+            display: "flex",
+            overflowX: "auto",
+            gap: 4,
+            pb: 4, // Padding bottom para o scrollbar não encostar nos cards
+            px: { xs: 2, md: 0 }, // Para não cortar a sombra nos cantos da tela no mobile
+            scrollSnapType: isDown ? "none" : "x mandatory",
+            cursor: isDown ? "grabbing" : "grab",
+            userSelect: "none", // Previne a seleção de texto ao arrastar
+            "&::-webkit-scrollbar": {
+              height: 8,
+            },
+            "&::-webkit-scrollbar-track": {
+              bgcolor: "background.paper",
+              borderRadius: 4,
+            },
+            "&::-webkit-scrollbar-thumb": {
+              bgcolor: "primary.main",
+              borderRadius: 4,
+            },
+          }}
+        >
           {projectsData.map((project) => (
-            <Grid key={project.id} size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Box
+              key={project.id}
+              sx={{
+                width: { xs: "85vw", sm: 350, md: 400 },
+                flexShrink: 0,
+                scrollSnapAlign: "center",
+              }}
+            >
               <Card
                 component="article"
                 sx={{
@@ -125,7 +196,7 @@ export default function ProjectsSection() {
                       lineHeight: 1.7,
                       mb: 2,
                       display: "-webkit-box",
-                      WebkitLineClamp: 3,
+                      WebkitLineClamp: 4,
                       WebkitBoxOrient: "vertical",
                       overflow: "hidden",
                     }}
@@ -167,31 +238,39 @@ export default function ProjectsSection() {
                 >
                   <Button
                     href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     variant="outlined"
                     color="primary"
                     startIcon={<GitHubIcon />}
                     size="small"
                     fullWidth
                     aria-label={`Ver repositório do projeto ${project.name}`}
+                    sx={{ whiteSpace: "nowrap" }}
                   >
                     Repositório
                   </Button>
-                  <Button
-                    href={project.demoUrl}
-                    variant="contained"
-                    color="secondary"
-                    startIcon={<LaunchIcon />}
-                    size="small"
-                    fullWidth
-                    aria-label={`Ver demo ao vivo do projeto ${project.name}`}
-                  >
-                    Demo
-                  </Button>
+                  {project.demoUrl !== "#" && (
+                    <Button
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="contained"
+                      color="secondary"
+                      startIcon={<LaunchIcon />}
+                      size="small"
+                      fullWidth
+                      aria-label={`Ver demo ao vivo do projeto ${project.name}`}
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Demo
+                    </Button>
+                  )}
                 </CardActions>
               </Card>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );

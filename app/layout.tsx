@@ -23,6 +23,9 @@ export const metadata: Metadata = {
       "Portfólio de pesquisador especializado em otimização combinatória, machine learning e problemas inversos.",
     type: "website",
   },
+  icons: {
+    icon: '/images/icon.jpg',
+  },
 };
 
 export default function RootLayout({

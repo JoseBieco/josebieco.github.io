@@ -11,6 +11,7 @@ import {
   CardContent,
 } from "@mui/material";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { timelineData, TimelineEntry } from "@/lib/data";
 import { firaCode } from "@/lib/theme";
 
@@ -152,11 +153,19 @@ export default function TimelineSection() {
       id="timeline"
       aria-labelledby="timeline-heading"
       sx={{
-        py: { xs: 8, md: 12 },
+        pt: { xs: 4, md: 4 },
+        pb: { xs: 8, md: 12 },
         bgcolor: "background.default",
       }}
     >
-      <Container maxWidth="lg">
+      <Container
+        maxWidth="lg"
+        component={motion.div}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
         <Typography
           id="timeline-heading"
           variant="h2"
