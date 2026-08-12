@@ -173,31 +173,32 @@ export const projectsData: Project[] = [
   {
     id: "proj-1",
     name: "Distribuidor de Carga",
-    image: "/placeholder.svg?height=300&width=500",
+    image: "/images/projetos/distribuidor-de-carga/mouses_usuarios.png",
     startDate: "Jul 2024",
     endDate: "Presente",
     description:
       "Plataforma web full-stack para otimização da atribuição de turmas a professores (FAP), integrando métodos exatos e heurísticos em uma interface colaborativa.",
     repoUrl: "https://github.com/InvOptLab/distribuidor-de-carga",
     demoUrl: "https://distribuidor-de-carga.vercel.app/pt-BR",
-    tags: ["Web Full-stack", "Otimização", "FAP"],
+    tags: ["Otimização", "FAP", "MILP", "Busca Tabu", "CSCW"],
   },
   {
     id: "proj-2",
     name: "PainterPallet Dynamics",
-    image: "/placeholder.svg?height=300&width=500",
+    image:
+      "/images/projetos/redes-complexas/comunidades-componente-gigante.png",
     startDate: "Fev 2026",
     endDate: "Jun 2026",
     description:
       "Análise de redes complexas e simulação de processos dinâmicos (modelos SIR e SEIS) aplicados ao dataset de obras de arte PainterPallet.",
     repoUrl: "https://github.com/JoseBieco/painterPallet-network-dynamics",
     demoUrl: "#",
-    tags: ["Redes Complexas", "Simulação", "SIR / SEIS"],
+    tags: ["Redes Complexas", "Simulação", "Processos Dinâmicos", "SIR / SEIS"],
   },
   {
     id: "proj-3",
     name: "Opti-Solver",
-    image: "/placeholder.svg?height=300&width=500",
+    image: "/images/projetos/opti-solver/branch-and-bound.png",
     startDate: "Dez 2025",
     endDate: "Presente",
     description:
@@ -209,19 +210,19 @@ export const projectsData: Project[] = [
   {
     id: "proj-4",
     name: "Sistema de Formulários",
-    image: "/placeholder.svg?height=300&width=500",
+    image: "/images/projetos/formulario/selecao.png",
     startDate: "Set 2024",
     endDate: "Presente",
     description:
       "Sistema prático e eficiente desenvolvido para coletar e gerenciar as respostas dos formulários dos professores.",
     repoUrl: "https://github.com/InvOptLab/formularios",
     demoUrl: "https://invoptlab.github.io/formularios/",
-    tags: ["Formulários", "Web"],
+    tags: ["Coleta de Dados", "Web"],
   },
   {
     id: "proj-5",
-    name: "MDVRP-LBBD",
-    image: "/placeholder.svg?height=300&width=500",
+    name: "Multi-Depot Vehicle Routing Problem Using Logic-Based Benders Decomposition",
+    image: "/images/projetos/mdvrp-lbbd/toy-problem.png",
     startDate: "Jul 2024",
     endDate: "Dez 2024",
     description:
