@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { inter } from "@/lib/theme";
 import ThemeRegistry from "@/components/ThemeRegistry";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,7 +37,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={inter.className}>
       <body>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <LanguageProvider>
+          <ThemeRegistry>{children}</ThemeRegistry>
+        </LanguageProvider>
       </body>
     </html>
   );

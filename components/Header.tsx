@@ -22,14 +22,18 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import CloseIcon from "@mui/icons-material/Close";
 import { useColorMode } from "./ThemeRegistry";
 import Logo from "./Logo";
-import { navItems } from "@/lib/data";
+import { translations } from "@/lib/data";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const { toggleColorMode, mode } = useColorMode();
+  const { language, setLanguage } = useLanguage();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  const currentNav = translations[language].nav;
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -45,7 +49,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map((item) => item.href.substring(1));
+      const sections = currentNav.map((item) => item.href.substring(1));
       let current = "";
       
       for (const section of sections) {
@@ -73,7 +77,7 @@ export default function Header() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [currentNav]);
 
   const drawer = (
     <Box
@@ -93,7 +97,7 @@ export default function Header() {
         </IconButton>
       </Box>
       <List component="nav" aria-label="Navegação principal mobile">
-        {navItems.map((item) => (
+        {currentNav.map((item) => (
           <ListItem key={item.id} disablePadding>
             <ListItemButton
               onClick={() => handleNavClick(item.href)}
@@ -151,7 +155,7 @@ export default function Header() {
               aria-label="Navegação principal"
               sx={{ display: "flex", gap: 1 }}
             >
-              {navItems.map((item) => (
+              {currentNav.map((item) => (
                 <Button
                   key={item.id}
                   onClick={() => handleNavClick(item.href)}
@@ -182,6 +186,19 @@ export default function Header() {
           >
             {mode === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
           </IconButton>
+
+          <Button
+            onClick={() => setLanguage(language === "pt" ? "en" : "pt")}
+            sx={{
+              ml: 1,
+              minWidth: "auto",
+              color: "text.primary",
+              fontWeight: "bold",
+              px: 1,
+            }}
+          >
+            {language === "pt" ? "EN" : "PT"}
+          </Button>
 
           {isMobile && (
             <IconButton

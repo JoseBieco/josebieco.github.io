@@ -3,10 +3,13 @@
 import { useState, useEffect } from "react";
 import { Fab, Zoom, useTheme } from "@mui/material";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/lib/data";
 
 export default function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const theme = useTheme();
+  const { language } = useLanguage();
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -33,7 +36,7 @@ export default function BackToTop() {
       <Fab
         color="primary"
         size="small"
-        aria-label="Voltar ao topo"
+        aria-label={translations[language].backToTop}
         onClick={scrollToTop}
         sx={{
           position: "fixed",

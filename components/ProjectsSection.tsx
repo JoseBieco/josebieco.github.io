@@ -17,7 +17,8 @@ import {
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LaunchIcon from "@mui/icons-material/Launch";
 import { motion } from "framer-motion";
-import { projectsData } from "@/lib/data";
+import { translations } from "@/lib/data";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { firaCode } from "@/lib/theme";
 
 export default function ProjectsSection() {
@@ -25,6 +26,9 @@ export default function ProjectsSection() {
   const [isDown, setIsDown] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const { language } = useLanguage();
+
+  const projectsData = translations[language].projects;
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!sliderRef.current) return;
@@ -77,7 +81,7 @@ export default function ProjectsSection() {
             fontSize: { xs: "2rem", md: "2.5rem" },
           }}
         >
-          Projetos
+          {projectsData.title}
         </Typography>
 
         <Typography
@@ -90,8 +94,7 @@ export default function ProjectsSection() {
             mx: "auto",
           }}
         >
-          Software e algoritmos desenvolvidos para pesquisa e aplicações
-          práticas em otimização e machine learning.
+          {projectsData.subtitle}
         </Typography>
 
         <Box
@@ -122,7 +125,7 @@ export default function ProjectsSection() {
             },
           }}
         >
-          {projectsData.map((project) => (
+          {projectsData.entries.map((project) => (
             <Box
               key={project.id}
               sx={{
@@ -245,10 +248,10 @@ export default function ProjectsSection() {
                     startIcon={<GitHubIcon />}
                     size="small"
                     fullWidth
-                    aria-label={`Ver repositório do projeto ${project.name}`}
+                    aria-label={`${projectsData.repoBtn} ${project.name}`}
                     sx={{ whiteSpace: "nowrap" }}
                   >
-                    Repositório
+                    {projectsData.repoBtn}
                   </Button>
                   {project.demoUrl !== "#" && (
                     <Button
@@ -260,10 +263,10 @@ export default function ProjectsSection() {
                       startIcon={<LaunchIcon />}
                       size="small"
                       fullWidth
-                      aria-label={`Ver demo ao vivo do projeto ${project.name}`}
+                      aria-label={`${projectsData.demoBtn} ${project.name}`}
                       sx={{ whiteSpace: "nowrap" }}
                     >
-                      Demo
+                      {projectsData.demoBtn}
                     </Button>
                   )}
                 </CardActions>

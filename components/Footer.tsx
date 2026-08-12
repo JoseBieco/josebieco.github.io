@@ -11,7 +11,8 @@ import {
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
-import { socialLinks, profileData } from "@/lib/data";
+import { socialLinks, translations } from "@/lib/data";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { firaCode } from "@/lib/theme";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -21,6 +22,9 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const footerData = translations[language].footer;
+  const heroData = translations[language].hero;
   const currentYear = new Date().getFullYear();
 
   return (
@@ -46,7 +50,7 @@ export default function Footer() {
               mb: 2,
             }}
           >
-            Contato
+            {footerData.title}
           </Typography>
 
           <Typography
@@ -58,8 +62,7 @@ export default function Footer() {
               mx: "auto",
             }}
           >
-            Interessado em colaborar em projetos de pesquisa ou desenvolvimento?
-            Entre em contato através das redes abaixo.
+            {footerData.subtitle}
           </Typography>
 
           <Stack
@@ -103,7 +106,7 @@ export default function Footer() {
               fontFamily: firaCode.style.fontFamily,
             }}
           >
-            © {currentYear} {profileData.name}. Todos os direitos reservados.
+            © {currentYear} {heroData.name}. {footerData.rights}
           </Typography>
         </Box>
       </Container>
