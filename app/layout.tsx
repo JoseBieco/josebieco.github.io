@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { inter } from "@/lib/theme";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import ThemeRegistry from "@/components/ThemeRegistry";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import "./globals.css";
@@ -37,9 +38,13 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={inter.className}>
       <body>
-        <LanguageProvider>
-          <ThemeRegistry>{children}</ThemeRegistry>
-        </LanguageProvider>
+        {/* Coleta os estilos do Emotion (MUI) e os injeta no <head>, evitando
+            divergência de hidratação nas páginas renderizadas no servidor */}
+        <AppRouterCacheProvider>
+          <LanguageProvider>
+            <ThemeRegistry>{children}</ThemeRegistry>
+          </LanguageProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

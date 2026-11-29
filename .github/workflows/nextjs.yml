@@ -12,6 +12,15 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Republica quando o repositório de resumos avisa que mudou
+  # (ver docs/resumos/notify-portfolio.yml)
+  repository_dispatch:
+    types: [notes-updated]
+
+env:
+  # Repositório com os resumos em Markdown (um arquivo .md por resumo)
+  NOTES_REPO: JoseBieco/resumos
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -31,6 +40,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Checkout notes
+        # Se o repositório de resumos ainda não existir, o site sai sem a seção
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.NOTES_REPO }}
+          path: .notes-remote
       - name: Detect package manager
         id: detect-package-manager
         run: |
@@ -73,7 +89,13 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Copy notes images
+        env:
+          NOTES_DIR: .notes-remote
+        run: node scripts/sync-notes-assets.mjs
       - name: Build with Next.js
+        env:
+          NOTES_DIR: .notes-remote
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

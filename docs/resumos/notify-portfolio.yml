@@ -1,0 +1,24 @@
+# Copie para .github/workflows/notify-portfolio.yml no repositório de resumos.
+# A cada push na branch principal, pede ao portfólio que publique de novo.
+#
+# Requer o secret PORTFOLIO_DISPATCH_TOKEN no repositório de resumos:
+# um token fine-grained com acesso só a JoseBieco/josebieco.github.io
+# e permissão "Contents: Read and write".
+name: Avisar o portfólio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar o deploy do portfólio
+        run: |
+          curl -sf -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}" \
+            https://api.github.com/repos/JoseBieco/josebieco.github.io/dispatches \
+            -d '{"event_type":"notes-updated"}'
