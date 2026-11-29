@@ -1,11 +1,18 @@
 import { PaletteMode } from '@mui/material';
-import { Inter, Fira_Code } from 'next/font/google';
+import { Inter, Fira_Code, Source_Serif_4 } from 'next/font/google';
 
 // Configuração das fontes via next/font (otimizadas automaticamente)
 export const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   fallback: ['Helvetica', 'Arial', 'sans-serif'],
+});
+
+// Serifa usada só no conteúdo acadêmico (dissertação e referências)
+export const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
 export const firaCode = Fira_Code({
@@ -102,12 +109,29 @@ export const getDesignTokens = (mode: PaletteMode) => ({
   },
   components: {
     // Sobrescritas globais de componentes para adequação de acessibilidade e design
+    // Feedback de clique: todo elemento pressionável "afunda" levemente.
+    MuiButtonBase: {
+      styleOverrides: {
+        root: {
+          transitionProperty: 'background-color, box-shadow, border-color, color, transform',
+          transitionDuration: '160ms',
+          transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
+          '&:active': { transform: 'scale(0.97)' },
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
           borderRadius: '6px',
           padding: '8px 16px',
+          '&:active': { transform: 'scale(0.97)' },
         },
+      },
+    },
+    MuiFab: {
+      styleOverrides: {
+        root: { '&:active': { transform: 'scale(0.94)', boxShadow: 'none' } },
       },
     },
     MuiCard: {

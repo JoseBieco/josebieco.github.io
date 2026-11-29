@@ -12,9 +12,23 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Rolagem suave pode causar desconforto: respeita a preferência do sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Âncoras não ficam escondidas atrás do header fixo */
+section[id],
+footer[id] {
+  scroll-margin-top: 72px;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Focus visible styles for accessibility */
